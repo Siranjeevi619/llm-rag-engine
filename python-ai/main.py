@@ -2,10 +2,9 @@ import os
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
-import fitz  # PyMuPDF
+import fitz 
 from typing import List
 
-# LangChain specific imports
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_groq import ChatGroq
 from langchain_core.prompts import PromptTemplate

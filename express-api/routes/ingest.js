@@ -27,6 +27,16 @@ module.exports = async (req, res) => {
             return res.status(400).json({ error: 'No text could be extracted.' });
         }
 
+        // 3. Cleanup: If a document with this filename exists, delete its chunks and questions
+        const existingDoc = await Document.findOne({ filename: req.file.originalname });
+        if (existingDoc) {
+            const oldChunks = await ContentChunk.find({ documentId: existingDoc._id }, '_id');
+            const oldChunkIds = oldChunks.map(c => c._id);
+            await Question.deleteMany({ sourceChunkId: { $in: oldChunkIds } });
+            await ContentChunk.deleteMany({ documentId: existingDoc._id });
+            await Document.deleteOne({ _id: existingDoc._id });
+        }
+
         const doc = new Document({
             filename: req.file.originalname,
             subject: req.body.subject || 'General',

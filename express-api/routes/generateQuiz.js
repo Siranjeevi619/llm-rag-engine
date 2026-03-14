@@ -32,7 +32,11 @@ module.exports = async (req, res) => {
             return res.status(500).json({ error: 'Failed to generate questions. Model may have refused or errored.' });
         }
 
-        // 3. Map to Question Mongoose model
+        // 3. Cleanup: Delete existing questions for this document's chunks
+        const chunkIds = chunks.map(c => c._id);
+        await Question.deleteMany({ sourceChunkId: { $in: chunkIds } });
+
+        // 4. Map to Question Mongoose model
         const questionDocs = generatedQuestions.map(q => {
             // Re-associate with the source chunk ID using chunkIndex from python response
             const sourceChunk = chunks[q.chunkIndex];
@@ -47,7 +51,7 @@ module.exports = async (req, res) => {
             };
         });
 
-        // 4. Save to MongoDB
+        // 5. Save to MongoDB
         const savedQuestions = await Question.insertMany(questionDocs);
 
         res.status(200).json({
