@@ -1,0 +1,45 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Python
+venv/
+.venv/
+env/
+.env/
+__pycache__/
+*.py[cod]
+*$py.class
+auth.env
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Database
+peblo.db
+*.sqlite
+*.sqlite3
+
+# Uploads
+express-api/uploads/*
+!express-api/uploads/.gitkeep
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
